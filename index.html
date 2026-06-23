@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toyota Nakuru | Premium Toyota Cars in Nakuru</title>
+<style>
+  :root{
+    --black:#0a0e17;
+    --navy:#0d1b2a;
+    --blue:#1b3a6b;
+    --blue-light:#2e5aa8;
+    --red:#c1121f;
+    --red-light:#e63946;
+    --text:#eaf0fa;
+    --muted:#9fb3c8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Segoe UI', Arial, sans-serif;
+    background:linear-gradient(180deg,var(--black),var(--navy));
+    color:var(--text);
+    line-height:1.6;
+  }
+  a{color:inherit;text-decoration:none;}
+
+  /* HEADER */
+  header{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:16px 5%;
+    background:rgba(10,14,23,0.95);
+    border-bottom:2px solid var(--red);
+    position:sticky;top:0;z-index:100;
+  }
+  .logo{font-size:1.4rem;font-weight:700;color:var(--text);}
+  .logo span{color:var(--red-light);}
+  nav ul{display:flex;gap:24px;list-style:none;}
+  nav ul li a{font-weight:600;padding:8px 14px;border-radius:6px;transition:0.2s;}
+  nav ul li a:hover{background:var(--red);color:#fff;}
+
+  /* HERO */
+  .hero{
+    text-align:center;padding:60px 5% 40px;
+  }
+  .hero h1{font-size:2.4rem;margin-bottom:10px;}
+  .hero p{color:var(--muted);max-width:600px;margin:0 auto 25px;}
+  .video-box{
+    max-width:700px;margin:0 auto;
+    background:var(--navy);
+    border:2px solid var(--blue-light);
+    border-radius:14px;
+    aspect-ratio:16/9;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--muted);
+    overflow:hidden;
+  }
+  .video-box video{width:100%;height:100%;object-fit:cover;}
+
+  /* INTRO */
+  .intro{padding:40px 8%;text-align:center;}
+  .intro h2{font-size:1.8rem;margin-bottom:14px;}
+  .intro p{color:var(--muted);max-width:700px;margin:0 auto 20px;}
+  .checklist{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:18px;
+    list-style:none;margin-bottom:25px;
+  }
+  .checklist li{
+    background:var(--navy);padding:8px 16px;border-radius:20px;
+    border:1px solid var(--blue-light);font-size:0.9rem;
+  }
+  .checklist li::before{content:"✔ ";color:var(--red-light);}
+  .btn{
+    display:inline-block;padding:12px 26px;border-radius:8px;
+    font-weight:700;cursor:pointer;border:none;
+    margin:6px;
+  }
+  .btn-primary{background:var(--red);color:#fff;}
+  .btn-primary:hover{background:var(--red-light);}
+  .btn-outline{background:transparent;border:2px solid var(--blue-light);color:var(--text);}
+  .btn-outline:hover{background:var(--blue-light);}
+
+  /* CATEGORY FILTER */
+  .filters{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+    padding:20px 5%;
+  }
+  .filters button{
+    background:var(--navy);border:1px solid var(--blue-light);
+    color:var(--text);padding:8px 18px;border-radius:20px;cursor:pointer;
+    transition:0.2s;
+  }
+  .filters button.active, .filters button:hover{
+    background:var(--red);border-color:var(--red);
+  }
+
+  /* CAR GRID */
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:26px;padding:10px 5% 50px;
+  }
+  .card{
+    background:var(--navy);
+    border:1px solid var(--blue-light);
+    border-radius:14px;overflow:hidden;
+    display:flex;flex-direction:column;
+    transition:0.25s;
+  }
+  .card:hover{transform:translateY(-4px);border-color:var(--red);}
+  .card-header{padding:16px 18px 6px;}
+  .card-header h3{font-size:1.2rem;color:var(--red-light);}
+  .card-header p{color:var(--muted);font-size:0.9rem;}
+  .gallery{
+    position:relative;width:100%;aspect-ratio:16/10;
+    background:#0a0f18;overflow:hidden;
+  }
+  .gallery img{
+    width:100%;height:100%;object-fit:cover;
+    display:none;
+  }
+  .gallery img.active{display:block;}
+  .gallery .placeholder{
+    width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+    color:var(--muted);font-size:0.9rem;text-align:center;padding:10px;
+  }
+  .dots{
+    display:flex;justify-content:center;gap:8px;padding:10px;
+    background:rgba(0,0,0,0.2);
+  }
+  .dots button{
+    width:30px;height:30px;border-radius:50%;
+    border:1px solid var(--blue-light);background:var(--blue);
+    color:var(--text);cursor:pointer;font-size:0.85rem;
+  }
+  .dots button.current{background:var(--red);border-color:var(--red);}
+  .card-footer{padding:14px 18px;font-size:0.9rem;color:var(--muted);}
+  .card-footer b{color:var(--text);}
+  .upload-row{padding:0 18px 16px;display:none;}
+  .upload-row.owner-visible{display:block;}
+  .upload-row input[type=file]{
+    width:100%;color:var(--muted);font-size:0.8rem;
+  }
+
+  /* REVIEWS */
+  .reviews{padding:50px 5%;background:var(--black);}
+  .reviews h2{text-align:center;margin-bottom:30px;}
+  .review-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;max-width:900px;margin:0 auto;
+  }
+  .review{
+    background:var(--navy);padding:20px;border-radius:12px;
+    border-left:4px solid var(--red);
+  }
+  .review .stars{color:gold;margin:8px 0;}
+  .review .who{color:var(--muted);font-size:0.85rem;}
+
+  /* WHY CHOOSE US */
+  .why{padding:50px 5%;}
+  .why h2{text-align:center;margin-bottom:30px;}
+  .why-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:22px;max-width:1000px;margin:0 auto;
+  }
+  .why-item h3{color:var(--red-light);margin-bottom:8px;}
+  .why-item p{color:var(--muted);font-size:0.9rem;}
+
+  /* PROMISE / CTA */
+  .promise{
+    text-align:center;padding:50px 5%;
+    background:linear-gradient(135deg,var(--blue),var(--black));
+  }
+  .promise h2{margin-bottom:14px;}
+  .promise p{color:var(--muted);max-width:600px;margin:0 auto 20px;}
+
+  /* FOOTER */
+  footer{padding:40px 5%;background:var(--black);border-top:2px solid var(--red);}
+  .footer-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:24px;margin-bottom:20px;
+  }
+  footer h4{color:var(--red-light);margin-bottom:10px;}
+  footer p, footer a{color:var(--muted);font-size:0.9rem;}
+  .map-box{
+    width:100%;height:220px;border-radius:10px;overflow:hidden;border:1px solid var(--blue-light);
+  }
+  .map-box iframe{width:100%;height:100%;border:0;}
+  .copyright{text-align:center;color:var(--muted);font-size:0.8rem;margin-top:20px;}
+
+  /* MODAL */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,0.7);
+    display:none;align-items:center;justify-content:center;z-index:200;
+  }
+  .modal-overlay.show{display:flex;}
+  .modal{
+    background:var(--navy);padding:30px;border-radius:12px;
+    width:90%;max-width:340px;border:1px solid var(--red);
+  }
+  .modal h3{margin-bottom:14px;}
+  .modal input{
+    width:100%;padding:10px;border-radius:6px;border:1px solid var(--blue-light);
+    background:var(--black);color:var(--text);margin-bottom:14px;
+  }
+  .modal .row{display:flex;gap:10px;justify-content:flex-end;}
+  .owner-bar{
+    display:none;background:var(--red);text-align:center;color:#fff;
+    padding:8px;font-weight:600;font-size:0.9rem;
+  }
+  .owner-bar.show{display:block;}
+</style>
+</head>
+<body>
+
+<div class="owner-bar" id="ownerBar">Owner mode active — uploads will go live on this device. <button onclick="logoutOwner()" style="margin-left:10px;background:#fff;color:var(--red);border:none;padding:4px 10px;border-radius:6px;cursor:pointer;">Logout</button></div>
+
+<header>
+  <div class="logo">TOYOTA <span>NAKURU</span></div>
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#vehicles">Vehicles</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+      <li><a href="#" onclick="openLogin()">Owner Login</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Drive Your Dream Toyota</h1>
+  <p>Premium Toyota cars in Nakuru. The Toyota you've been looking for is here.</p>
+  <div class="video-box" id="videoBox">
+    <span class="placeholder">Promo video goes here</span>
+  </div>
+</section>
+
+<section class="intro">
+  <h2>Whether you need a reliable sedan, family SUV, fuel-efficient car, or a tough pickup for business — we have the perfect Toyota for you.</h2>
+  <ul class="checklist">
+    <li>Genuine Quality Vehicles</li>
+    <li>Affordable Prices</li>
+    <li>Financing Available</li>
+    <li>Trade-Ins Accepted</li>
+    <li>Fast & Secure Ownership Transfer</li>
+  </ul>
+  <a class="btn btn-primary" href="#vehicles">Browse Cars</a>
+  <a class="btn btn-outline" href="tel:0115531131">Call Now</a>
+</section>
+
+<div class="filters">
+  <button class="active" data-cat="all">All</button>
+  <button data-cat="suv">SUVs</button>
+  <button data-cat="pickup">Pickups</button>
+  <button data-cat="sedan">Sedans</button>
+  <button data-cat="family">Family Cars</button>
+</div>
+
+<section class="grid" id="vehicles">
+  <!-- Cards are generated by JS -->
+</section>
+
+<section class="reviews">
+  <h2>Customer Reviews</h2>
+  <div class="review-grid">
+    <div class="review">
+      <p>"The process was smooth and honest. I got my Prado within two days."</p>
+      <div class="stars">★★★★★</div>
+      <div class="who">— David, Nakuru</div>
+    </div>
+    <div class="review">
+      <p>"Excellent customer service and quality vehicles."</p>
+      <div class="stars">★★★★☆</div>
+      <div class="who">— Sarah, Eldoret</div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <h2>Why Choose Us?</h2>
+  <div class="why-grid">
+    <div class="why-item">
+      <h3>Quality You Can Trust</h3>
+      <p>Every vehicle undergoes a thorough inspection before sale.</p>
+    </div>
+    <div class="why-item">
+      <h3>Affordable Pricing</h3>
+      <p>Competitive prices with flexible payment options.</p>
+    </div>
+    <div class="why-item">
+      <h3>Financing Assistance</h3>
+      <p>Easy financing with trusted partners.</p>
+    </div>
+    <div class="why-item">
+      <h3>Nationwide Delivery</h3>
+      <p>We deliver your Toyota anywhere in Kenya.</p>
+    </div>
+    <div class="why-item">
+      <h3>Trusted Dealer</h3>
+      <p>Hundreds of satisfied customers across Kenya.</p>
+    </div>
+  </div>
+</section>
+
+<section class="promise">
+  <h2>Ready to own your Toyota?</h2>
+  <p>Buying a car is one of the biggest investments you'll make. That's why we make the process simple, transparent, and stress-free — honest advice, fair pricing, and professional support from inquiry to delivery.</p>
+  <a class="btn btn-primary" href="tel:0115531131">Call Today</a>
+  <a class="btn btn-outline" href="https://wa.me/254115531131">WhatsApp Us</a>
+</section>
+
+<footer id="contact">
+  <div class="footer-grid">
+    <div>
+      <h4>Contact</h4>
+      <p>📞 0115 531 131</p>
+      <p>💬 WhatsApp Available</p>
+      <p><a href="#" onclick="alert('Test drive booking coming soon!')">Book a Test Drive</a></p>
+    </div>
+    <div>
+      <h4>Find Us — Nakuru CBD</h4>
+      <div class="map-box">
+        <iframe loading="lazy" src="https://www.google.com/maps?q=Nakuru%20CBD&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Toyota Nakuru. All rights reserved.</div>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <h3>Owner Login</h3>
+    <input type="password" id="ownerPass" placeholder="Enter password">
+    <div class="row">
+      <button class="btn btn-outline" onclick="closeLogin()">Cancel</button>
+      <button class="btn btn-primary" onclick="checkLogin()">Login</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const OWNER_PASSWORD = "Mana@640";
+
+const cars = [
+  { id:"harrier", name:"Toyota Harrier", tagline:"Modern Design. Luxury Comfort.", cat:"suv", price:"2,800,000", type:"SUV, Hybrid", seats:"5" },
+  { id:"corolla", name:"Toyota Corolla", tagline:"Reliable. Fuel Efficient. Affordable.", cat:"sedan", price:"1,500,000", type:"Sedan", seats:"5" },
+  { id:"landcruiser", name:"Land Cruiser V8", tagline:"Built for power. Designed for prestige.", cat:"suv", price:"9,500,000", type:"SUV, Diesel", seats:"7" },
+  { id:"hilux", name:"Toyota Hilux", tagline:"The toughest partner for work and adventure.", cat:"pickup", price:"4,200,000", type:"Pickup, 4WD", seats:"5" },
+  { id:"tx", name:"Toyota TX", tagline:"Powerful. Comfortable. Family-ready.", cat:"family", price:"5,300,000", type:"Diesel, Automatic, 4WD, 7 Seats", seats:"7" }
+];
+
+const grid = document.getElementById('vehicles');
+
+function loadImages(carId){
+  const raw = localStorage.getItem('car_images_' + carId);
+  return raw ? JSON.parse(raw) : [];
+}
+function saveImages(carId, images){
+  localStorage.setItem('car_images_' + carId, JSON.stringify(images));
+}
+
+function renderCards(filter='all'){
+  grid.innerHTML = '';
+  cars.filter(c => filter==='all' || c.cat===filter).forEach(car => {
+    const images = loadImages(car.id);
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.dataset.cat = car.cat;
+
+    const galleryHTML = images.length
+      ? images.map((src,i) => `<img src="${src}" class="${i===0?'active':''}" data-idx="${i}">`).join('')
+      : `<div class="placeholder">No pictures uploaded yet</div>`;
+
+    const dotsHTML = images.map((_,i) =>
+      `<button class="${i===0?'current':''}" onclick="showImg('${car.id}', ${i}, this)">${i+1}</button>`
+    ).join('');
+
+    card.innerHTML = `
+      <div class="card-header">
+        <h3>${car.name}</h3>
+        <p>${car.tagline}</p>
+      </div>
+      <div class="gallery" id="gallery-${car.id}">${galleryHTML}</div>
+      ${images.length ? `<div class="dots">${dotsHTML}</div>` : ''}
+      <div class="card-footer">
+        Price: <b>KSh ${car.price}</b><br>
+        Type: <b>${car.type}</b><br>
+        Seats: <b>${car.seats}</b>
+      </div>
+      <div class="upload-row" id="upload-${car.id}">
+        <input type="file" accept="image/*" multiple onchange="handleUpload(event, '${car.id}')">
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  applyOwnerVisibility();
+}
+
+function showImg(carId, idx, btn){
+  const gallery = document.getElementById('gallery-' + carId);
+  gallery.querySelectorAll('img').forEach(img => img.classList.remove('active'));
+  gallery.querySelector(`img[data-idx="${idx}"]`).classList.add('active');
+  btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('current'));
+  btn.classList.add('current');
+}
+
+function handleUpload(event, carId){
+  const files = Array.from(event.target.files).slice(0,3);
+  const readers = files.map(file => new Promise(resolve => {
+    const reader = new FileReader();
+    reader.onload = e => resolve(e.target.result);
+    reader.readAsDataURL(file);
+  }));
+  Promise.all(readers).then(results => {
+    saveImages(carId, results);
+    renderCards(currentFilter);
+  });
+}
+
+let currentFilter = 'all';
+document.querySelectorAll('.filters button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.cat;
+    renderCards(currentFilter);
+  });
+});
+
+function applyOwnerVisibility(){
+  const isOwner = localStorage.getItem('isOwner') === 'true';
+  document.querySelectorAll('.upload-row').forEach(el => {
+    el.classList.toggle('owner-visible', isOwner);
+  });
+  document.getElementById('ownerBar').classList.toggle('show', isOwner);
+}
+
+function openLogin(){ document.getElementById('loginModal').classList.add('show'); }
+function closeLogin(){ document.getElementById('loginModal').classList.remove('show'); }
+function checkLogin(){
+  const val = document.getElementById('ownerPass').value;
+  if(val === OWNER_PASSWORD){
+    localStorage.setItem('isOwner','true');
+    closeLogin();
+    applyOwnerVisibility();
+  } else {
+    alert('Incorrect password.');
+  }
+}
+function logoutOwner(){
+  localStorage.setItem('isOwner','false');
+  applyOwnerVisibility();
+}
+
+renderCards();
+</script>
+
+</body>
+</html>
